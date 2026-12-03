@@ -7,6 +7,8 @@ def tela_inicial():
 4. Sair
 """)
 
+
+
 def cadastrar_doador():
     while True:
         while True:
@@ -53,6 +55,8 @@ Grupo sanguíneo:
         break
     return
 
+
+
 def listar():
     try:
         count = 1
@@ -67,6 +71,8 @@ def listar():
     except FileNotFoundError:
         print("""
 Nenhuma doação cadastrada.""")
+
+
 
 def estatisticas():
     try:
@@ -116,6 +122,7 @@ Grupo sanguíneo: {gsnovo}
         print("Nenhuma doação cadastrada.")
 
 
+
 #INICIO DO SISTEMA
 
 while True:
@@ -152,29 +159,31 @@ Selecione: """))
                             except ValueError:
                                 print("Digite uma opção válida!")
                                 sair = 1
-
-
                     break
                     
                             
                     
-                elif opt == 2:
-                    
+                elif opt == 2:                    
                     listar()
                     input("Pressione Enter para voltar ao menu...")
                     break
 
+
+
                 elif opt == 3:
                     print("""===== ESTATÍSTICAS =====
                     """)
-                    estatisticas()
-                                       
+                    estatisticas()           
                     input("Pressione Enter para voltar ao menu...")
                     break
+
+
 
                 elif opt == 4:
                     break
             
+
+
             else: 
                 print("Opção inválida!")
                 input("Pressione Enter para voltar ao menu...")
@@ -183,5 +192,3 @@ Selecione: """))
     except ValueError:
         print("Opção inválida!")
         input("Pressione Enter para voltar ao menu...")
-
-
