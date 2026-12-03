@@ -44,7 +44,7 @@ Grupo sanguíneo:
                         gs = "AB"
                     elif gs == 4:
                         gs = "O"
-                break  
+                    break  
             except ValueError:
                 print("Digite uma opção válida!")
 
@@ -74,7 +74,8 @@ Nenhuma doação cadastrada.""")
 
 
 
-def estatisticas():
+def estatisticas():         
+    print("===== ESTATÍSTICAS =====")
     try:
         gsvelho = gsnovo = None
         menoridade = 1000
@@ -171,8 +172,6 @@ Selecione: """))
 
 
                 elif opt == 3:
-                    print("""===== ESTATÍSTICAS =====
-                    """)
                     estatisticas()           
                     input("Pressione Enter para voltar ao menu...")
                     break
@@ -188,7 +187,8 @@ Selecione: """))
                 print("Opção inválida!")
                 input("Pressione Enter para voltar ao menu...")
                 break
-
+        break
+    
     except ValueError:
         print("Opção inválida!")
         input("Pressione Enter para voltar ao menu...")
