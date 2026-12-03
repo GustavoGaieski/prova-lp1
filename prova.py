@@ -53,6 +53,70 @@ Grupo sanguíneo:
         break
     return
 
+def listar():
+    try:
+        count = 1
+        with open("doacoes.txt", "r") as doacoes:
+            print("===== DOAÇÕES CADASTRADAS =====")
+            for linha in doacoes:
+                linha = linha.strip()
+                if linha != "":
+                    idade, gs = linha.split(";")
+                    print(f"Doador {count} - Idade: {idade} anos - Grupo sanguíneo: {gs}")
+                    count += 1
+    except FileNotFoundError:
+        print("""
+Nenhuma doação cadastrada.""")
+
+def estatisticas():
+    try:
+        gsvelho = gsnovo = None
+        menoridade = 1000
+        count = cA = cB = cAB = cO = maioridade = 0
+        with open("doacoes.txt", "r") as doacoes:
+                    for linha in doacoes: 
+                        linha = linha.strip()
+                        if linha != "":
+                            idade, gs = linha.split(";")
+                            idade = int(idade)
+
+                            if gs == "A":
+                                cA += 1
+                            elif gs == "B":
+                                cB += 1
+                            elif gs == "AB":
+                                cAB += 1
+                            elif gs == "O":
+                                cO += 1               
+                            count += 1
+
+                            if idade > maioridade:
+                                maioridade = idade
+                                gsvelho = gs
+
+                            if idade < menoridade:
+                                menoridade = idade
+                                gsnovo = gs
+    
+        print(f"""
+Total de doações: {count}
+A: {cA}
+B: {cB}
+AB: {cAB}
+O: {cO}
+Doador mais velho:
+Idade: {maioridade} anos
+Grupo sanguíneo: {gsvelho}
+Doador mais novo:
+Idade: {menoridade} anos
+Grupo sanguíneo: {gsnovo}
+""")
+
+    except FileNotFoundError:
+        print("Nenhuma doação cadastrada.")
+
+
+#INICIO DO SISTEMA
 
 while True:
     try:
